@@ -1,0 +1,112 @@
+:root{
+    --color-fondo: #f8fcfc;
+    --color-primario: #31f79a;
+    --color-secundario: #e8f3ee;
+    --btnPrimary: #972afd;
+    --btnSecundary: #f15e32;
+    --color-texto: rgb(128, 125, 125);
+    --color-borde: rgb(55, 53, 53);
+    --color-acento: #f15e32;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background: linear-gradient(1000deg,var(--color-primario), var(--color-secundario));
+}
+main{
+
+}
+.caja{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+form{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    border: solid 2px var(--color-borde);
+    border-radius: 10px;
+    box-shadow: 5px 5px 8px var(--btnSecundary);
+    width: 30%;
+    height: 400px;
+    background: radial-gradient(circle at top left, var(--color-secundario), transparent 45%),
+                radial-gradient(circle at bottom right, var(--btnSecundary), transparent 50%);
+}
+form img{
+    width: 150px;
+    border-radius: 50%;
+    
+}
+form h1{
+    color: var(--color-texto);
+    font-size: 35px;
+    font-weight: 400;
+}
+form p{
+    width: 80%;
+    color: var(--color-texto);
+    font-size: 20px;
+    font-weight: 300;
+    border: 0;
+    border-radius: 10px;
+    outline: none;
+    padding-left: 10px;
+    margin-bottom: 10px;
+}
+
+/* Inputs de usuario/contraseña */
+form input{
+    width: 90%;
+    height: 45px;
+    padding: 0 15px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: 2px solid var(--color-borde);
+    outline: none;
+    margin-bottom: 12px;
+    background-color: var(--color-secundario);
+    color: var(--color-texto);
+}
+
+/* Botones */
+form button{
+    width: 160px;
+    height: 45px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: var(--color-texto);
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background-color: transparent; 
+}
+
+form .buttons{
+    width: 90%;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    gap: 10px;
+}
+form button{
+    width: 120px;
+    height: 40px;
+    color: var(--color-texto);
+    border-radius: 10px;
+}   
+form #btn-primary{
+    background-color: var(--btnPrimary);
+    color: var(--color-texto);
+}
+form #btn-secundary{
+    background-color: var(--btnSecundary);
+    color: var(--color-texto);
+}

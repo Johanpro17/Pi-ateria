@@ -8,7 +8,7 @@
     <meta name="keywords" content="agenda, gratis, facil, iterantiva">
     <meta name="author" content="JD TECH, agenda ...">
     
-    <link rel="stylesheet" href="../assetes/css/style.css">
+<link rel="stylesheet" href="/AgendaJD/assetes/css/style.css">
     <link rel="icon" href="../imagenes/agenda.ico">
 
     <title>Login Agenda</title>
