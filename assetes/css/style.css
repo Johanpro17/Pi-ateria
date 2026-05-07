@@ -102,11 +102,11 @@ form button{
     color: var(--color-texto);
     border-radius: 10px;
 }   
-form #btn-primary{
-    background-color: var(--btnPrimary);
-    color: var(--color-texto);
+form #btnPrimary, form #btn-primary{
+    background-color: #1e66ff;
+    color: #ffffff;
 }
-form #btn-secundary{
+form #btnSecundary, form #btn-secundary{
     background-color: var(--btnSecundary);
     color: var(--color-texto);
 }

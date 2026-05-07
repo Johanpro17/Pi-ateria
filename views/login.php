@@ -1,3 +1,39 @@
+<?php
+
+session_start();
+
+require_once __DIR__ . '/../controller/AuthController.php';
+
+
+
+$mensaje = '';
+
+
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+  $correo = trim($_POST['txtUser'] ?? '');
+  $clave = trim($_POST['txtPass'] ?? '');
+
+  if ($correo === '' || $clave === '') {
+    $mensaje = 'Complete todos los campos';
+  } else {
+
+    $auth = new AuthController();
+
+    if ($auth->login($correo, $clave)) {
+      header('Location: home.php');
+      exit;
+    }
+
+    $mensaje = 'Correo o clave incorrectos';
+
+  }
+
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
