@@ -9,10 +9,11 @@ class Usuario {
         $this->conn = $database->conectar();
     }
 
-    public function login(string $nombre, string $clave): ?array {
-        $sql = "SELECT * FROM usuario WHERE nombre = :nombre LIMIT 1";
+    public function login(string $correo, string $clave): ?array {
+        // La columna correcta en tu tabla es `correo`
+        $sql = "SELECT * FROM usuario WHERE correo = :correo LIMIT 1";
         $stmt = $this->conn->prepare($sql);
-        $stmt->execute(['nombre' => $nombre]);
+        $stmt->execute(['correo' => $correo]);
         $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if (!$usuario) {

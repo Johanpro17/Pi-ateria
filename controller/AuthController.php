@@ -11,6 +11,7 @@ class AuthController{
     }
 
     $usuarioModel = new Usuario();
+
     $usuario = $usuarioModel->login($correo, $clave);
 
     if ($usuario) {

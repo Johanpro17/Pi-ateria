@@ -4,11 +4,7 @@ session_start();
 
 require_once __DIR__ . '/../controller/AuthController.php';
 
-
-
 $mensaje = '';
-
-
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -44,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="keywords" content="agenda, gratis, facil, iterantiva">
     <meta name="author" content="JD TECH, agenda ...">
     
-<link rel="stylesheet" href="/AgendaJD/assetes/css/style.css">
+    <link rel="stylesheet" href="../assetes/css/style.css">
     <link rel="icon" href="../imagenes/agenda.ico">
 
     <title>Login Agenda</title>
@@ -57,7 +53,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <img src="../imagenes/hombre_agenda.png" alt="Loga Empresarial">
                     <h1>Acceso al Sistema</h1>
                     <p>Credenciales</p>
-                    <input type="text" name="txtUser" placeholder="Aqui Usuario" required>
+                    <?php if (!empty($mensaje)) : ?>
+                        <p style="color:red; margin-top:8px;"><?= htmlspecialchars($mensaje) ?></p>
+                    <?php endif; ?>
+                    <input type="text" name="txtUser" placeholder="Aqui Correo" required>
                     <input type="password" name="txtPass" placeholder="Aqui Contraseña" required>
                     <div class="buttons">
                         <button type="submit" id="btnPrimary">Ingresar</button>
