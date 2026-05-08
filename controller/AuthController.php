@@ -1,27 +1,39 @@
 <?php
 
-require_once __DIR__ . '/../model/Usuario.php';
+require_once '../model/User.php';
 
-class AuthController{
-  
-  public function login(string $correo, string $clave): bool
-  {
-    if (session_status() !== PHP_SESSION_ACTIVE) {
-      session_start();
+session_start();
+
+$controller = new User();
+
+// Procesar login
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $email = trim($_POST['email'] ?? '');
+    $password = trim($_POST['password'] ?? '');
+
+    if ($email === '' || $password === '') {
+        header('Location: ../views/login.php?error=' . urlencode('Email y password son requeridos.'));
+        exit();
     }
 
-    $usuarioModel = new Usuario();
+    $user = $controller->login($email, $password);
 
-    $usuario = $usuarioModel->login($correo, $clave);
-
-    if ($usuario) {
-      $_SESSION['id_usuario'] = $usuario['id_usuario'] ?? null;
-      $_SESSION['usuario'] = $usuario['nombre'] ?? ($usuario['correo'] ?? null);
-      $_SESSION['nombre'] = $usuario['nombre'] ?? null;
-      return true;
+    if ($user !== false) {
+        $_SESSION['user'] = [
+            'id_user' => (int)$user['id_user'],
+            'nombre_user' => $user['nombre_user'],
+            'apellido_user' => $user['apellido_user'],
+            'email' => $user['email'],
+        ];
+        header('Location: ../views/home.php');
+        exit();
     }
 
-    return false;
-  }
+    header('Location: ../views/login.php?error=' . urlencode('Password incorrecto o credenciales inválidas.'));
+    exit();
 }
-?>
+
+// Si se accede directo por GET
+header('Location: ../views/login.php');
+exit();
+
